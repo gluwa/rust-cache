@@ -250446,6 +250446,13 @@ async function run() {
         const restoreKey = await cacheProvider.cache.restoreCache(config.cachePaths.slice(), key, [config.restoreKey], {
             lookupOnly,
         });
+
+        info(`... variable restoreKey=${restoreKey}`);
+
+        info(`... paths to restore=${config.cachePaths.slice()}`);
+        info(`... primaryKey=${key}=config.cacheKey`);
+        info(`... fallback restore key=${config.restoreKey}`);
+
         if (restoreKey) {
             const match = restoreKey.localeCompare(key, undefined, {
                 sensitivity: "accent"
